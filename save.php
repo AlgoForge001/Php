@@ -1,23 +1,32 @@
 <?php
-
-// Step 1: Database se connect karo
-$conn = mysqli_connect("localhost", "root", "password", "Php");
-
-// Step 2: Check karo connection hua ya nahi
+$conn = mysqli_connect(
+    "sql303.infinityfree.com",
+    "if0_41429149",
+    "Nashit1234562",
+    "if0_41429149_registration"
+);
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
 
-// Step 3: Form se data lo
-$name  = $_POST['name'];
-$email = $_POST['email'];
+$patient_id  = htmlspecialchars(trim($_POST['patient_id']));
+$name        = htmlspecialchars(trim($_POST['name']));
+$age         = intval($_POST['age']);
+$dob         = $_POST['dob'];
+$gender      = $_POST['gender'];
+$phone       = htmlspecialchars(trim($_POST['phone']));
+$address     = htmlspecialchars(trim($_POST['address']));
+$blood_group = $_POST['blood_group'];
 
-// Step 4: Database mein save karo
-$stmt = mysqli_prepare($conn, "INSERT INTO users (name, email) VALUES (?, ?)");
-mysqli_stmt_bind_param($stmt, "ss", $name, $email);
+$stmt = mysqli_prepare($conn,
+    "INSERT INTO patients (patient_id, name, age, dob, gender, phone, address, blood_group)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+
+mysqli_stmt_bind_param($stmt, "ssisssss",
+    $patient_id, $name, $age, $dob, $gender, $phone, $address, $blood_group);
+
 mysqli_stmt_execute($stmt);
 
-// Step 5: Confirm karo
 header("Location: index.php");
 exit;
 ?>

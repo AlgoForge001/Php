@@ -1,15 +1,16 @@
 <?php
-$conn = mysqli_connect("localhost", "root", "password", "Php");
+$conn = mysqli_connect(
+    "sql303.infinityfree.com",
+    "if0_41429149",
+    "Nashit1234562",
+    "if0_41429149_registration"
+);
+$id = intval($_GET['id']);
 
-// URL se id lo
-$id = $_GET['id'];
-
-// Delete karo
-$stmt = mysqli_prepare($conn, "DELETE FROM users WHERE id = ?");
+$stmt = mysqli_prepare($conn, "DELETE FROM patients WHERE id = ?");
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 
-// Wapas index pe bhejo
 header("Location: index.php");
 exit;
 ?>
